@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Live Clipper — Buat Clip Viral Otomatis dari YouTube</title>
+  <meta name="description" content="Platform AI premium untuk membuat clip viral otomatis dari video & live stream YouTube. Powered by AI." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="dark-theme">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">AI<span class="logo-accent">Clipper</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" class="nav-link">Fitur</a></li>
+        <li><a href="#how-it-works" class="nav-link">Cara Kerja</a></li>
+        <li><a href="#pricing" class="nav-link">Harga</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimoni</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Mulai Gratis</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <!-- Animated background -->
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content" data-animate="fade-up">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>🔥 Lebih dari 50.000 clip viral dibuat minggu ini</span>
+        </div>
+        <h1 class="hero-title">
+          Ubah Video YouTube Jadi
+          <span class="gradient-text">Clip Viral</span>
+          dalam Hitungan Detik
+        </h1>
+        <p class="hero-desc">
+          AI Live Clipper menganalisis video & live stream YouTube Anda secara otomatis,
+          mendeteksi momen paling viral, dan menghasilkan clip pendek berkualitas tinggi
+          siap Anda download dan edit sesuai gaya Anda sendiri.
+        </p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary btn-xl">
+            <span>⚡ Generate Clip Sekarang</span>
+          </a>
+          <button class="btn btn-ghost btn-xl" id="watchDemoBtn">
+            <span class="play-icon">▶</span>
+            <span>Lihat Demo</span>
+          </button>
+        </div>
+        <div class="hero-trust">
+          <span>✓ Gratis untuk memulai</span>
+          <span>✓ Tanpa kartu kredit</span>
+          <span>✓ Setup dalam 30 detik</span>
+        </div>
+      </div>
+
+      <!-- Demo Preview -->
+      <div class="hero-demo" data-animate="fade-left">
+        <div class="demo-window">
+          <div class="demo-titlebar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="demo-url">ailive.clipper.ai/dashboard</span>
+          </div>
+          <div class="demo-content">
+            <div class="demo-input-area">
+              <div class="demo-label">Masukkan Link YouTube</div>
+              <div class="demo-input-row">
+                <div class="demo-input-box">
+                  <span class="yt-icon">▶</span>
+                  <span class="demo-url-text">youtube.com/watch?v=dQw4w9WgXcQ</span>
+                </div>
+                <button class="demo-btn">Generate ⚡</button>
+              </div>
+            </div>
+            <div class="demo-clips-grid">
+              <div class="demo-clip-card active">
+                <div class="demo-clip-thumb">
+                  <div class="demo-thumb-bg bg-1"></div>
+                  <div class="demo-play">▶</div>
+                  <div class="demo-duration">0:30</div>
+                </div>
+                <div class="demo-clip-info">
+                  <div class="demo-clip-name">Momen Viral #1</div>
+                  <div class="demo-score-row">
+                    <span class="demo-score-badge score-high">🔥 94</span>
+                    <span class="demo-score-label">Sangat Viral</span>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-clip-card">
+                <div class="demo-clip-thumb">
+                  <div class="demo-thumb-bg bg-2"></div>
+                  <div class="demo-play">▶</div>
+                  <div class="demo-duration">0:15</div>
+                </div>
+                <div class="demo-clip-info">
+                  <div class="demo-clip-name">Hook Kuat #2</div>
+                  <div class="demo-score-row">
+                    <span class="demo-score-badge score-med">⚡ 78</span>
+                    <span class="demo-score-label">Berpotensi Viral</span>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-clip-card">
+                <div class="demo-clip-thumb">
+                  <div class="demo-thumb-bg bg-3"></div>
+                  <div class="demo-play">▶</div>
+                  <div class="demo-duration">1:00</div>
+                </div>
+                <div class="demo-clip-info">
+                  <div class="demo-clip-name">Momen Lucu #3</div>
+                  <div class="demo-score-row">
+                    <span class="demo-score-badge score-med">✨ 71</span>
+                    <span class="demo-score-label">Berpotensi Viral</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-progress-area">
+              <div class="demo-progress-label">
+                <span>🤖 AI sedang menganalisis...</span>
+                <span class="demo-progress-pct">87%</span>
+              </div>
+              <div class="demo-progress-bar">
+                <div class="demo-progress-fill" style="width:87%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="float-badge badge-tl">
+          <span>🎯</span>
+          <div>
+            <div class="fb-title">Viral Score</div>
+            <div class="fb-val">94/100</div>
+          </div>
+        </div>
+        <div class="float-badge badge-br">
+          <span>⚡</span>
+          <div>
+            <div class="fb-title">Clip Dibuat</div>
+            <div class="fb-val">3 clips</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS SECTION ===== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-animate="fade-up">
+          <div class="stat-number" data-count="2400000">0</div>
+          <div class="stat-label">Clip Dibuat</div>
+        </div>
+        <div class="stat-item" data-animate="fade-up" data-delay="100">
+          <div class="stat-number" data-count="85000">0</div>
+          <div class="stat-label">Pengguna Aktif</div>
+        </div>
+        <div class="stat-item" data-animate="fade-up" data-delay="200">
+          <div class="stat-number" data-count="94" data-suffix="%">0</div>
+          <div class="stat-label">Tingkat Viral</div>
+        </div>
+        <div class="stat-item" data-animate="fade-up" data-delay="300">
+          <div class="stat-number" data-count="30" data-suffix="s">0</div>
+          <div class="stat-label">Waktu Generate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <div class="section-badge">Cara Kerja</div>
+        <h2 class="section-title">Dari Link ke Clip Viral<br /><span class="gradient-text">dalam 3 Langkah</span></h2>
+        <p class="section-desc">Tidak perlu keahlian editing. AI kami yang bekerja keras untuk Anda.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-animate="fade-up">
+          <div class="step-number">01</div>
+          <div class="step-icon">🔗</div>
+          <h3 class="step-title">Paste Link YouTube</h3>
+          <p class="step-desc">Masukkan URL video atau live stream YouTube apapun. Kami mendukung semua format link YouTube.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" data-animate="fade-up" data-delay="150">
+          <div class="step-number">02</div>
+          <div class="step-icon">🤖</div>
+          <h3 class="step-title">AI Menganalisis</h3>
+          <p class="step-desc">AI kami mendeteksi momen viral, emosi, kata-kata trending, dan engagement spike secara otomatis.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" data-animate="fade-up" data-delay="300">
+          <div class="step-number">03</div>
+          <div class="step-icon">⬇️</div>
+          <h3 class="step-title">Download & Edit</h3>
+          <p class="step-desc">Unduh clip MP4 berkualitas tinggi ke perangkat Anda. Edit dengan software favorit, lalu upload ke platform pilihan Anda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <div class="section-badge">Fitur Unggulan</div>
+        <h2 class="section-title">Semua yang Anda Butuhkan<br /><span class="gradient-text">untuk Konten Viral</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass" data-animate="fade-up">
+          <div class="feature-icon">🎯</div>
+          <h3>Smart Viral Detection</h3>
+          <p>AI scoring 1-100 untuk setiap momen. Deteksi hook, suspense, meme potential, dan audience retention prediction.</p>
+          <div class="feature-tags">
+            <span class="tag">Hook Detection</span>
+            <span class="tag">Viral Score</span>
+          </div>
+        </div>
+        <div class="feature-card glass" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon">📝</div>
+          <h3>Auto Subtitle AI</h3>
+          <p>Subtitle otomatis Bahasa Indonesia & Inggris dengan animasi word-by-word, karaoke style, dan 4 template gaya.</p>
+          <div class="feature-tags">
+            <span class="tag">MrBeast Style</span>
+            <span class="tag">Gaming Style</span>
+          </div>
+        </div>
+        <div class="feature-card glass featured" data-animate="fade-up" data-delay="200">
+          <div class="feature-badge-card">⭐ Populer</div>
+          <div class="feature-icon">🎬</div>
+          <h3>8 Template Viral</h3>
+          <p>TikTok Viral, YouTube Shorts, Gaming Highlight, Cinematic Edit, dan lebih banyak lagi. Satu klik, langsung viral.</p>
+          <div class="feature-tags">
+            <span class="tag">TikTok</span>
+            <span class="tag">Shorts</span>
+            <span class="tag">Reels</span>
+          </div>
+        </div>
+        <div class="feature-card glass" data-animate="fade-up" data-delay="300">
+          <div class="feature-icon">📡</div>
+          <h3>Live Stream Mode</h3>
+          <p>Pantau live stream secara realtime. AI otomatis membuat clip setiap ada hype moment dalam 60 detik.</p>
+          <div class="feature-tags">
+            <span class="tag">Realtime</span>
+            <span class="tag">Auto Clip</span>
+          </div>
+        </div>
+        <div class="feature-card glass" data-animate="fade-up" data-delay="400">
+          <div class="feature-icon">⬇️</div>
+          <h3>Download & Edit Bebas</h3>
+          <p>Unduh clip MP4 berkualitas tinggi langsung ke perangkat Anda. Edit dengan software favorit — CapCut, Premiere, DaVinci, atau apapun.</p>
+          <div class="feature-tags">
+            <span class="tag">MP4 HD</span>
+            <span class="tag">Bebas Edit</span>
+          </div>
+        </div>
+        <div class="feature-card glass" data-animate="fade-up" data-delay="500">
+          <div class="feature-icon">☁️</div>
+          <h3>Cloud Storage</h3>
+          <p>Simpan semua clip di cloud. Organisasi folder, favorit, berbagi link, dan akses dari perangkat manapun.</p>
+          <div class="feature-tags">
+            <span class="tag">2GB Gratis</span>
+            <span class="tag">100GB Pro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING SECTION ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <div class="section-badge">Harga</div>
+        <h2 class="section-title">Pilih Paket yang<br /><span class="gradient-text">Sesuai Kebutuhan</span></h2>
+        <p class="section-desc">Mulai gratis, upgrade kapan saja.</p>
+      </div>
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="pricing-card glass" data-animate="fade-up">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">0</span>
+            <span class="price-period">/bulan</span>
+          </div>
+          <div class="plan-desc">Sempurna untuk memulai</div>
+          <ul class="plan-features">
+            <li class="feat-yes">✓ 5 clip per video</li>
+            <li class="feat-yes">✓ 10 export per bulan</li>
+            <li class="feat-yes">✓ Storage 2 GB</li>
+            <li class="feat-yes">✓ Subtitle otomatis</li>
+            <li class="feat-yes">✓ 4 template dasar</li>
+            <li class="feat-no">✗ Live Stream Mode</li>
+            <li class="feat-no">✗ Template premium</li>
+            <li class="feat-no">✗ Export 4K</li>
+          </ul>
+          <a href="register.html" class="btn btn-outline btn-full">Mulai Gratis</a>
+        </div>
+        <!-- Pro Plan -->
+        <div class="pricing-card glass featured-plan" data-animate="fade-up" data-delay="150">
+          <div class="plan-badge">🔥 Paling Populer</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">149.000</span>
+            <span class="price-period">/bulan</span>
+          </div>
+          <div class="plan-desc">Untuk kreator serius</div>
+          <ul class="plan-features">
+            <li class="feat-yes">✓ 50 clip per video</li>
+            <li class="feat-yes">✓ Export tanpa batas</li>
+            <li class="feat-yes">✓ Storage 100 GB</li>
+            <li class="feat-yes">✓ Live Stream Mode</li>
+            <li class="feat-yes">✓ 8 template viral</li>
+            <li class="feat-yes">✓ Export 4K/60fps</li>
+            <li class="feat-yes">✓ Prioritas support</li>
+          </ul>
+          <a href="register.html" class="btn btn-primary btn-full">Mulai Pro</a>
+        </div>
+        <!-- Credit AI -->
+        <div class="pricing-card glass" data-animate="fade-up" data-delay="300">
+          <div class="plan-name">Credit AI</div>
+          <div class="plan-price">
+            <span class="price-currency">Rp</span>
+            <span class="price-amount">25.000</span>
+            <span class="price-period">/100 kredit</span>
+          </div>
+          <div class="plan-desc">Beli kredit tambahan</div>
+          <ul class="plan-features">
+            <li class="feat-yes">✓ Tidak ada masa berlaku</li>
+            <li class="feat-yes">✓ Bisa dipakai kapan saja</li>
+            <li class="feat-yes">✓ Cocok untuk kebutuhan sesekali</li>
+            <li class="feat-yes">✓ Berlaku di semua fitur AI</li>
+            <li class="feat-yes">✓ Beli sesuai kebutuhan</li>
+          </ul>
+          <a href="register.html" class="btn btn-outline btn-full">Beli Kredit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <div class="section-badge">Testimoni</div>
+        <h2 class="section-title">Dipercaya Ribuan<br /><span class="gradient-text">Kreator Konten</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card glass" data-animate="fade-up">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Gila sih, dalam 5 menit udah dapet 8 clip viral dari live stream 2 jam. Sebelumnya butuh 3 jam editing manual!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-1">RK</div>
+            <div>
+              <div class="testi-name">Rizky Kurniawan</div>
+              <div class="testi-role">Gaming Streamer • 500K subs</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card glass" data-animate="fade-up" data-delay="100">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Viral Score-nya akurat banget. Clip yang score-nya 90+ selalu dapet views jutaan di TikTok. Wajib punya!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-2">SA</div>
+            <div>
+              <div class="testi-name">Sari Amelia</div>
+              <div class="testi-role">Content Creator • 1.2M followers</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card glass" data-animate="fade-up" data-delay="200">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Template Cinematic Edit-nya keren banget. Clip podcast saya jadi terlihat super profesional tanpa effort."</p>
+          <div class="testi-author">
+            <div class="testi-avatar av-3">BH</div>
+            <div>
+              <div class="testi-name">Budi Hartono</div>
+              <div class="testi-role">Podcaster • 200K listeners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header" data-animate="fade-up">
+        <div class="section-badge">FAQ</div>
+        <h2 class="section-title">Pertanyaan yang<br /><span class="gradient-text">Sering Ditanyakan</span></h2>
+      </div>
+      <div class="faq-list" data-animate="fade-up">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Apakah AI Live Clipper benar-benar gratis?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ya! Paket Free kami benar-benar gratis tanpa kartu kredit. Anda mendapatkan 5 clip per video, 10 export per bulan, dan storage 2 GB. Upgrade ke Pro kapan saja untuk fitur lengkap.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Video YouTube apa saja yang bisa diproses?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Semua video YouTube publik bisa diproses, termasuk live stream yang sedang berlangsung maupun yang sudah selesai. Video privat dan terbatas usia tidak dapat diproses. Free Plan mendukung video hingga 30 menit, Pro Plan hingga 4 jam.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Berapa lama proses pembuatan clip?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Video 10 menit biasanya selesai dalam kurang dari 5 menit. Anda bisa memantau progress secara realtime di dashboard. Notifikasi akan dikirim saat clip siap.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Apakah clip bisa langsung diupload ke TikTok?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ya! Pengguna Pro dapat upload langsung ke TikTok, YouTube Shorts, dan Instagram Reels melalui integrasi OAuth. Cukup hubungkan akun sosial media Anda sekali, dan upload jadi semudah satu klik.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Bagaimana cara kerja Live Stream Mode?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Masukkan URL live stream YouTube yang sedang aktif. AI kami akan memantau stream secara realtime dan otomatis membuat clip setiap kali mendeteksi hype moment — lonjakan audio, kata viral, atau aktivitas chat yang tinggi. Clip tersedia dalam 60 detik setelah momen terjadi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card glass" data-animate="fade-up">
+        <div class="cta-orb"></div>
+        <h2 class="cta-title">Siap Membuat Clip Viral<br /><span class="gradient-text">Pertama Anda?</span></h2>
+        <p class="cta-desc">Bergabung dengan 85.000+ kreator yang sudah menggunakan AI Live Clipper.</p>
+        <div class="cta-actions">
+          <a href="register.html" class="btn btn-primary btn-xl">⚡ Mulai Gratis Sekarang</a>
+          <a href="login.html" class="btn btn-ghost btn-xl">Sudah punya akun? Masuk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">AI<span class="logo-accent">Clipper</span></span>
+          </a>
+          <p>Platform AI premium untuk membuat clip viral otomatis dari YouTube.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link">TikTok</a>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">YouTube</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Produk</h4>
+          <ul>
+            <li><a href="#features">Fitur</a></li>
+            <li><a href="#pricing">Harga</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Perusahaan</h4>
+          <ul>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Karir</a></li>
+            <li><a href="#">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat Penggunaan</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 AI Live Clipper. Semua hak dilindungi.</p>
+        <p>Made with ❤️ in Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VIDEO MODAL ===== -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-video-placeholder">
+        <div class="modal-play-icon">▶</div>
+        <p>Demo Video AI Live Clipper</p>
+        <p class="modal-sub">Lihat bagaimana AI kami bekerja dalam 2 menit</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

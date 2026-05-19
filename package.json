@@ -1,0 +1,20 @@
+{
+  "name": "ai-live-clipper",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest --run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.0.0",
+    "fast-check": "^3.22.0",
+    "jsdom": "^25.0.0",
+    "vitest": "^2.0.0"
+  },
+  "vitest": {
+    "environment": "jsdom",
+    "setupFiles": [
+      "./tests/setup.js"
+    ]
+  }
+}

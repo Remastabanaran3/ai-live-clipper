@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Ganti URL di bawah dengan Railway URL kamu setelah deploy -->
+  <meta name="api-base-url" content="https://GANTI-DENGAN-RAILWAY-URL.up.railway.app" />
+  <title>Dashboard — AI Live Clipper</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="dark-theme dashboard-page">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">AI<span class="logo-accent">Clipper</span></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="sidebar-icon">🏠</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="sidebar-link" id="newClipBtn">
+        <span class="sidebar-icon">⚡</span>
+        <span>Buat Clip Baru</span>
+        <span class="sidebar-badge">New</span>
+      </a>
+      <a href="#" class="sidebar-link" id="liveStreamBtn">
+        <span class="sidebar-icon">📡</span>
+        <span>Live Stream</span>
+        <span class="sidebar-badge pro">Pro</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">☁️</span>
+        <span>Storage</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📁</span>
+        <span>Folder Saya</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">⭐</span>
+        <span>Favorit</span>
+      </a>
+      <div class="sidebar-divider"></div>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">💳</span>
+        <span>Upgrade Pro</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">⚙️</span>
+        <span>Pengaturan</span>
+      </a>
+    </nav>
+
+    <!-- Storage Indicator -->
+    <div class="sidebar-storage">
+      <div class="storage-header">
+        <span>☁️ Storage</span>
+        <span class="storage-pct" id="storagePct">45%</span>
+      </div>
+      <div class="storage-bar">
+        <div class="storage-fill" id="storageFill" style="width:45%"></div>
+      </div>
+      <div class="storage-info" id="storageInfo">0.9 GB / 2 GB digunakan</div>
+    </div>
+
+    <!-- User Profile -->
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">RK</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Rizky K.</div>
+        <div class="user-plan" id="sidebarPlan">
+          <span class="plan-badge free">Free Plan</span>
+        </div>
+      </div>
+      <button class="user-logout" id="logoutBtn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-title">
+        <h1>Dashboard</h1>
+        <span class="topbar-sub">Selamat datang kembali, <span id="topbarName">Rizky</span>! 👋</span>
+      </div>
+      <div class="topbar-actions">
+        <!-- Notification Bell -->
+        <div class="notif-wrapper">
+          <button class="notif-btn" id="notifBtn">
+            🔔
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+          <div class="notif-dropdown glass" id="notifDropdown">
+            <div class="notif-header">
+              <span>Notifikasi</span>
+              <button class="notif-clear" id="notifClear">Tandai semua dibaca</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <!-- Credits -->
+        <div class="credits-badge">
+          <span>⚡</span>
+          <span id="creditsCount">85</span>
+          <span>Kredit</span>
+        </div>
+        <!-- New Clip Button -->
+        <button class="btn btn-primary" id="topNewClipBtn">
+          + Buat Clip
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== ACCOUNT SUMMARY ===== -->
+    <section class="dashboard-section">
+      <div class="summary-grid">
+        <div class="summary-card glass">
+          <div class="summary-icon">🎬</div>
+          <div class="summary-info">
+            <div class="summary-val" id="totalClips">24</div>
+            <div class="summary-label">Total Clip</div>
+          </div>
+        </div>
+        <div class="summary-card glass">
+          <div class="summary-icon">🔥</div>
+          <div class="summary-info">
+            <div class="summary-val" id="avgViralScore">82</div>
+            <div class="summary-label">Rata-rata Viral Score</div>
+          </div>
+        </div>
+        <div class="summary-card glass">
+          <div class="summary-icon">📤</div>
+          <div class="summary-info">
+            <div class="summary-val" id="exportsUsed">7<span class="summary-sub">/10</span></div>
+            <div class="summary-label">Export Bulan Ini</div>
+          </div>
+        </div>
+        <div class="summary-card glass">
+          <div class="summary-icon">⚡</div>
+          <div class="summary-info">
+            <div class="summary-val" id="aiCredits">85</div>
+            <div class="summary-label">Kredit AI Tersisa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEW CLIP INPUT ===== -->
+    <section class="dashboard-section" id="newClipSection">
+      <div class="section-card glass">
+        <div class="section-card-header">
+          <h2>⚡ Buat Clip Baru</h2>
+          <p>Paste link YouTube video atau live stream</p>
+        </div>
+        <div class="url-input-area">
+          <div class="url-input-wrapper">
+            <span class="url-input-icon">▶</span>
+            <input
+              type="url"
+              id="youtubeUrl"
+              class="url-input"
+              placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/..."
+              autocomplete="off"
+            />
+            <button class="url-validate-btn" id="validateUrlBtn">Cek Video</button>
+          </div>
+          <span class="url-error" id="urlError"></span>
+        </div>
+
+        <!-- Video Metadata Preview (hidden until URL validated) -->
+        <div class="video-preview-card" id="videoPreview" style="display:none">
+          <div class="video-preview-thumb">
+            <img id="previewThumb" src="" alt="Thumbnail" style="display:none" />
+            <iframe id="previewEmbed" src="" frameborder="0" allowfullscreen
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              style="display:none;width:100%;aspect-ratio:16/9;border-radius:8px"></iframe>
+            <div id="previewThumbPlaceholder" style="width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:1.5rem">▶</div>
+            <div class="preview-live-badge" id="liveBadge" style="display:none">🔴 LIVE</div>
+          </div>
+          <div class="video-preview-info">
+            <div class="preview-title" id="previewTitle">Judul Video</div>
+            <div class="preview-meta">
+              <span id="previewChannel">Channel Name</span>
+              <span class="preview-dot">•</span>
+              <span id="previewDuration">10:30</span>
+            </div>
+            <div class="preview-plan-warning" id="planWarning" style="display:none">
+              ⚠️ Video melebihi batas Free Plan (30 menit). <a href="#">Upgrade ke Pro</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clip Options -->
+        <div class="clip-options" id="clipOptions" style="display:none">
+          <div class="options-row">
+            <div class="option-group">
+              <label class="option-label">Durasi Clip</label>
+              <div class="option-chips" id="durationChips">
+                <button class="chip" data-duration="10">10 dtk</button>
+                <button class="chip" data-duration="15">15 dtk</button>
+                <button class="chip" data-duration="20">20 dtk</button>
+                <button class="chip active" data-duration="30">30 dtk</button>
+                <button class="chip" data-duration="45">45 dtk</button>
+                <button class="chip" data-duration="60">60 dtk</button>
+                <button class="chip" data-duration="90">90 dtk</button>
+                <button class="chip" data-duration="120">2 menit</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <label class="option-label">Jumlah Clip</label>
+              <div class="option-chips" id="clipCountChips">
+                <button class="chip active" data-count="1">1 clip</button>
+                <button class="chip" data-count="2">2 clip</button>
+                <button class="chip" data-count="3">3 clip</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-generate" id="generateBtn">
+            <span>⚡ Generate Clips dengan AI</span>
+            <span class="generate-cost">(-10 Kredit AI)</span>
+          </button>
+        </div>
+
+        <!-- Processing Progress -->
+        <div class="processing-area" id="processingArea" style="display:none">
+          <div class="processing-header">
+            <div class="processing-spinner"></div>
+            <div>
+              <div class="processing-status" id="processingStatus">Mengunduh video...</div>
+              <div class="processing-sub" id="processingSub">AI sedang bekerja untuk Anda</div>
+            </div>
+            <div class="processing-pct" id="processingPct">0%</div>
+          </div>
+          <div class="processing-bar">
+            <div class="processing-fill" id="processingFill" style="width:0%"></div>
+          </div>
+          <div class="processing-steps">
+            <div class="proc-step" id="step-download">
+              <span class="step-dot"></span>
+              <span>Mengunduh</span>
+            </div>
+            <div class="proc-step" id="step-transcribe">
+              <span class="step-dot"></span>
+              <span>Transkripsi</span>
+            </div>
+            <div class="proc-step" id="step-analyze">
+              <span class="step-dot"></span>
+              <span>Analisis AI</span>
+            </div>
+            <div class="proc-step" id="step-clip">
+              <span class="step-dot"></span>
+              <span>Memotong</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CLIP HISTORY ===== -->
+    <section class="dashboard-section">
+      <div class="section-header-row">
+        <h2>📂 Clip Saya</h2>
+        <div class="filter-row">
+          <input type="search" class="search-input" id="clipSearch" placeholder="🔍 Cari clip..." />
+          <select class="filter-select" id="statusFilter">
+            <option value="">Semua Status</option>
+            <option value="completed">Selesai</option>
+            <option value="processing">Diproses</option>
+            <option value="failed">Gagal</option>
+          </select>
+          <select class="filter-select" id="sortFilter">
+            <option value="newest">Terbaru</option>
+            <option value="oldest">Terlama</option>
+            <option value="score">Viral Score</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Clips Grid -->
+      <div class="clips-grid" id="clipsGrid">
+        <!-- Populated by JS with dummy data -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="empty-icon">🎬</div>
+        <h3>Belum ada clip</h3>
+        <p>Buat clip pertama Anda dengan memasukkan link YouTube di atas.</p>
+        <button class="btn btn-primary" onclick="document.getElementById('youtubeUrl').focus()">Buat Clip Pertama</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== LIVE STREAM MODAL ===== -->
+  <div class="modal-overlay" id="liveModal">
+    <div class="modal-content glass">
+      <button class="modal-close" id="liveModalClose">✕</button>
+      <h2 class="modal-title">📡 Live Stream Mode</h2>
+      <p class="modal-desc">Pantau live stream YouTube secara realtime. AI akan otomatis membuat clip setiap ada hype moment.</p>
+      <div class="live-pro-gate" id="liveProGate">
+        <div class="pro-gate-icon">🔒</div>
+        <h3>Fitur Pro</h3>
+        <p>Live Stream Mode hanya tersedia untuk pengguna Pro Plan.</p>
+        <a href="#" class="btn btn-primary">Upgrade ke Pro — Rp 149.000/bulan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CLIP DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="clipDetailModal">
+    <div class="modal-content glass modal-large">
+      <button class="modal-close" id="clipDetailClose">✕</button>
+      <div class="clip-detail-content" id="clipDetailContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <!-- App scripts -->
+  <script src="js/firebase.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
