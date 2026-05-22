@@ -605,6 +605,26 @@ h1, h2, h3, h4, h5, h6 {
   .nav-actions { display: none; }
   .nav-toggle { display: flex; }
   .container { padding: 0 var(--space-md); }
+
+  /* Show login/register buttons in mobile menu */
+  .nav-links.open + .nav-actions,
+  .nav-links.open ~ .nav-actions {
+    display: flex;
+    position: fixed;
+    bottom: var(--space-3xl);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: 80%;
+    max-width: 280px;
+  }
+
+  .nav-links.open ~ .nav-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 @media (max-width: 480px) {
   .btn-xl { padding: 12px 20px; font-size: 14px; }
